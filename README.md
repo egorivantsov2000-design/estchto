@@ -42,4 +42,4 @@ npm run preview        # открыть собранную папку dist на 
 
 ## Публикация
 
-При отправке изменений в ветку `main` на GitHub workflow `.github/workflows/pages.yml` выполняет `npm install`, `npm test` и `npm run build`, затем публикует папку `dist` на GitHub Pages.
+Для публикации на любом статическом хостинге (например, GitHub Pages) выполните `npm run build` и загрузите содержимое папки `dist`.
