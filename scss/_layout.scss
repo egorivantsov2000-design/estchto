@@ -1,0 +1,168 @@
+// Каркас: шапка с меню, подвал, шапка раздела и сетки страниц.
+@use "variables" as *;
+@use "mixins" as *;
+
+// ===== Шапка и главное меню. На смартфоне меню становится нижней панелью вкладок.
+
+.topbar {
+  background: var(--c-ink);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  &__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: var(--s3) var(--s5);
+    display: flex;
+    align-items: center;
+    gap: var(--s5);
+    @include mobile { padding: var(--s3) var(--s4); }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  color: #fff;
+  text-decoration: none;
+  margin-right: auto;
+
+  &__name {
+    font-family: var(--f-head);
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    span { color: var(--c-sun); }
+    @include mobile { font-size: 1.35rem; }
+  }
+}
+
+.nav {
+  display: flex;
+  gap: var(--s1);
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: 10px 14px;
+    border-radius: var(--r-pill);
+    color: rgb(255 255 255 / 78%);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+
+    &:hover { color: #fff; background: rgb(255 255 255 / 8%); }
+    &.is-active { color: var(--c-ink); background: var(--c-sun); }
+    &.is-active .badge { background: var(--c-ink); }
+
+    @include mobile {
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 4px;
+      font-size: 0.68rem;
+      border-radius: var(--r-md);
+      flex: 1;
+      .icon { width: 22px; height: 22px; }
+    }
+  }
+
+  @include mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: var(--c-ink);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    gap: 0;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 18%);
+  }
+}
+
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-brand);
+  color: #fff;
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 0.72rem;
+  line-height: 20px;
+  text-align: center;
+
+  @include mobile {
+    position: absolute;
+    top: 0;
+    right: calc(50% - 22px);
+    min-width: 18px;
+    height: 18px;
+    line-height: 18px;
+    font-size: 0.65rem;
+  }
+}
+
+// ===== Каркас страницы и подвал.
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--s6) var(--s5) var(--s7);
+  outline: none;
+  &:focus-visible { box-shadow: none; }
+  @include mobile { padding: var(--s5) var(--s4) 96px; }
+}
+
+.footer {
+  text-align: center;
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+  padding: var(--s5);
+  border-top: 1px solid var(--c-line);
+  @include mobile { padding-bottom: 88px; }
+}
+
+// ===== Общие элементы страниц: шапка раздела и двухколоночная сетка.
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s5);
+  margin-bottom: var(--s6);
+  flex-wrap: wrap;
+  > div:first-child { max-width: 680px; display: grid; gap: var(--s3); }
+  &--compact { margin-bottom: var(--s5); }
+  @include mobile { margin-bottom: var(--s5); }
+}
+
+.eyebrow {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: var(--fs-tiny);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-brand-strong);
+}
+
+.lead { font-size: var(--fs-lead); color: var(--c-muted); }
+
+.layout-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: var(--s5);
+  align-items: start;
+  &--shop { grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); }
+  @include tablet { grid-template-columns: 1fr; }
+}

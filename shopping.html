@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ЕстьЧто — подбор рецептов из продуктов, которые уже есть дома">
+  <meta name="theme-color" content="#16223A">
+  <title>Покупки — ЕстьЧто</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="ЕстьЧто — на главную">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span class="brand__name">Есть<span>Что</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#fridge"/></svg>
+          <span>Холодильник</span><b class="badge" data-badge="fridge" hidden>0</b></a>
+        <a class="nav__link" href="results.html">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#spark"/></svg>
+          <span>Подборка</span></a>
+        <a class="nav__link" href="catalog.html">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#book"/></svg>
+          <span>Каталог</span></a>
+        <a class="nav__link" href="favorites.html">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"/></svg>
+          <span>Избранное</span><b class="badge" data-badge="favorites" hidden>0</b></a>
+        <a class="nav__link is-active" aria-current="page" href="shopping.html">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#cart"/></svg>
+          <span>Покупки</span><b class="badge" data-badge="shopping" hidden>0</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <p class="loading">Загружаем рецепты…</p>
+  </main>
+
+  <footer class="footer">
+    <p>ЕстьЧто · курсовой проект «Подбор рецепта» · ВлГУ, 2026</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/matcher.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/shopping.js"></script>
+</body>
+</html>

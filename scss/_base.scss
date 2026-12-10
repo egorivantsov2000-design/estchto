@@ -1,0 +1,110 @@
+// База: шрифты, CSS-переменные из токенов, сброс и типографика.
+@use "variables" as *;
+@use "mixins" as *;
+@use "sass:list";
+
+// ===== Шрифты подключаются из папки сайта: одинаковый вид на любом компьютере и без интернета.
+
+@each $file, $face in $font-files {
+  @font-face {
+    font-family: list.nth($face, 1);
+    src: url("../fonts/#{$file}.woff") format("woff");
+    font-weight: list.nth($face, 2);
+    font-display: swap;
+  }
+}
+
+// ===== Токены из Sass-карт превращаются в CSS-переменные: их видит браузер и могут менять скрипты.
+
+:root {
+  @each $name, $value in $colors {
+    --c-#{$name}: #{$value};
+  }
+  --f-head: #{$font-head};
+  --f-body: #{$font-body};
+  @each $name, $value in $font-sizes {
+    --fs-#{$name}: #{$value};
+  }
+  @each $name, $value in $spaces {
+    --s#{$name}: #{$value};
+  }
+  @each $name, $value in $radii {
+    --r-#{$name}: #{$value};
+  }
+  --shadow: #{$shadow};
+  --focus: #{$focus-ring};
+  --max: #{$max-width};
+}
+
+// ===== Сброс и типографика.
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--c-text);
+  background: var(--c-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+  font-family: var(--f-head);
+  color: var(--c-ink);
+  margin: 0;
+  line-height: 1.15;
+}
+h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-h2); font-weight: 700; }
+h3 { font-size: var(--fs-h3); font-weight: 700; }
+p { margin: 0; }
+a { color: var(--c-brand-strong); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+
+:focus-visible {
+  @include focus-ring;
+  border-radius: var(--r-sm);
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--c-sun);
+  color: var(--c-ink);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  z-index: 50;
+  &:focus { left: 8px; }
+}
+
+.muted { color: var(--c-muted); }
+.loading { color: var(--c-muted); }

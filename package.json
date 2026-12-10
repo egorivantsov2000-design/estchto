@@ -1,0 +1,20 @@
+{
+  "name": "estchto",
+  "version": "3.0.0",
+  "description": "ЕстьЧто — подбор рецептов из продуктов, которые есть дома",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build:css": "sass scss/main.scss css/main.css --no-source-map",
+    "watch:css": "sass --watch scss/main.scss css/main.css --no-source-map",
+    "build": "npm run build:css && node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist",
+    "test": "node --test \"tests/*.test.cjs\""
+  },
+  "devDependencies": {
+    "sass": "1.89.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

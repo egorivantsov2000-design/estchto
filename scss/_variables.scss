@@ -1,0 +1,57 @@
+// Переменные дизайн-системы ЕстьЧто: единственное место, где задаются цвета, шрифты, отступы и точки перелома.
+
+// Цвета интерфейса (ключ превращается в CSS-переменную --c-<ключ>)
+$colors: (
+  ink: #16223A,          // «ночной» синий: шапка, заголовки
+  text: #1F2937,         // основной текст
+  muted: #5B6576,        // второстепенный текст
+  bg: #F1F4F8,           // фон страницы — «иней»
+  surface: #FFFFFF,      // карточки
+  line: #DCE2EA,         // границы
+  brand: #E2553A,        // паприка: логотип, акценты
+  brand-strong: #C2402A, // основная кнопка (контраст с белым 5,2:1)
+  brand-soft: #FDE8E3,
+  sun: #FFC24B,          // активный пункт меню, фокус
+  have: #1B7553,         // «есть дома»
+  have-soft: #E1F3EA,
+  miss: #9A5800,         // «не хватает»
+  miss-soft: #FFF0D4
+);
+
+// Гарнитуры
+$font-head: ('Fira Sans', 'Segoe UI', Arial, sans-serif);
+$font-body: ('Inter', 'Segoe UI', Arial, sans-serif);
+
+// Шкала кегля (--fs-<ключ>)
+$font-sizes: (
+  h1: clamp(1.9rem, 1.3rem + 2.2vw, 2.75rem),
+  h2: 1.375rem,
+  h3: 1.0625rem,
+  lead: 1.125rem,
+  body: 1rem,
+  small: 0.875rem,
+  tiny: 0.75rem
+);
+
+// Отступы с шагом 4 px (--s<ключ>)
+$spaces: (1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 24px, 6: 32px, 7: 48px);
+
+// Скругления (--r-<ключ>)
+$radii: (sm: 8px, md: 14px, lg: 22px, pill: 999px);
+
+// Начертания шрифтов, подключаемые из папки fonts
+$font-files: (
+  FiraSans-Bold: ('Fira Sans', 700),
+  FiraSans-ExtraBold: ('Fira Sans', 800),
+  Inter-Regular: ('Inter', 400),
+  Inter-Medium: ('Inter', 500),
+  Inter-SemiBold: ('Inter', 600)
+);
+
+// Точки перелома
+$bp-tablet: 980px;
+$bp-mobile: 760px;
+
+$max-width: 1160px;
+$shadow: 0 1px 2px rgb(22 34 58 / 6%), 0 6px 20px rgb(22 34 58 / 7%);
+$focus-ring: 0 0 0 3px rgb(255 194 75 / 85%);

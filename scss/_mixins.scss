@@ -1,0 +1,39 @@
+@use "variables" as *;
+
+// Миксины: медиазапросы, кольцо фокуса, скрытые поля и общие заготовки компонентов.
+
+// Медиазапрос живёт рядом с компонентом: @include mobile { ... }
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+// Нативный флажок остаётся доступным с клавиатуры, но не виден
+@mixin hidden-input {
+  position: absolute;
+  opacity: 0;
+}
+
+// Круглая «таблетка» заданного цвета
+@mixin tone($name) {
+  background: var(--c-#{$name}-soft);
+  color: var(--c-#{$name});
+}
+
+@mixin card-surface($radius: lg) {
+  background: var(--c-surface);
+  border-radius: var(--r-#{$radius});
+  box-shadow: var(--shadow);
+}

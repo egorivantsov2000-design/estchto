@@ -1,0 +1,6 @@
+// Точка сборки стилей ЕстьЧто:  npm run build:css  →  css/main.css
+// _variables и _mixins CSS не выводят, остальные модули выводят CSS по порядку.
+@use "base";
+@use "layout";
+@use "components";
+@use "pages";

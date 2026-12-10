@@ -1,0 +1,278 @@
+// Страницы: холодильник, подборка, рецепт, покупки, каталог.
+@use "variables" as *;
+@use "mixins" as *;
+
+// ===== Холодильник: продукты на полках по отделам и панель условий.
+
+.fridge .combo { margin-bottom: var(--s5); }
+
+.shelves { display: grid; gap: var(--s3); margin-bottom: var(--s5); }
+
+.shelf {
+  border-bottom: 3px solid var(--c-bg);
+  padding-bottom: var(--s3);
+  &__name {
+    font-family: var(--f-body);
+    font-weight: 600;
+    font-size: var(--fs-tiny);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+    margin-bottom: var(--s2);
+  }
+}
+
+.quick { padding-top: var(--s2); }
+
+.filters {
+  position: sticky;
+  top: 92px;
+  @include tablet { position: static; }
+}
+
+// ===== Подборка: группы готовности.
+
+.group {
+  margin-bottom: var(--s6);
+  &__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+    flex-wrap: wrap;
+    p { color: var(--c-muted); font-size: var(--fs-small); }
+  }
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--c-ink);
+  color: #fff;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.filters-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+  margin: calc(-1 * var(--s3)) 0 var(--s5);
+}
+
+// ===== Карточка рецепта: тёмная шапка, ингредиенты со счётчиком порций, шаги готовки.
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: var(--s4);
+}
+
+.recipe-hero {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--s6);
+  align-items: center;
+  background: var(--c-ink);
+  color: #fff;
+  border-radius: var(--r-lg);
+  padding: var(--s6);
+  margin-bottom: var(--s5);
+
+  h1 { color: #fff; margin: var(--s2) 0 var(--s4); }
+  .eyebrow { color: var(--c-sun); }
+  .btn--outline {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+    &:hover { background: rgb(255 255 255 / 10%); }
+  }
+  .btn--fav-on .icon { fill: currentColor; }
+
+  &__art {
+    position: relative;
+    img { border-radius: 48px; box-shadow: 0 0 0 10px rgb(255 255 255 / 6%); }
+  }
+  &__ring { position: absolute; right: -6px; bottom: 6px; background: #fff; border-radius: 50%; padding: 6px; }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    padding: var(--s5);
+    gap: var(--s4);
+    &__art { order: -1; width: 170px; margin: 0 auto; }
+    &__ring .ring { --s: 60px !important; }
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s4);
+  color: rgb(255 255 255 / 80%);
+  li { display: flex; align-items: center; gap: 6px; }
+  b { color: #fff; font-size: 1.1rem; }
+}
+
+.diets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s5); }
+
+.layout-recipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--s5);
+  align-items: start;
+  @include tablet { grid-template-columns: 1fr; }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  background: var(--c-bg);
+  border-radius: var(--r-pill);
+  padding: 4px;
+  &__btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--c-surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+  &__value { min-width: 92px; text-align: center; font-weight: 600; }
+}
+
+.ing-list { list-style: none; margin: 0 0 var(--s4); padding: 0; }
+
+.ing {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: var(--s3);
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--c-line);
+  &__mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+  &__qty { font-weight: 600; font-variant-numeric: tabular-nums; }
+  &--have &__mark { @include tone(have); }
+  &--miss &__mark { @include tone(miss); }
+  &--miss &__name { color: var(--c-miss); font-weight: 600; }
+}
+
+.buy-box {
+  background: var(--c-miss-soft);
+  border-radius: var(--r-md);
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+  color: #5C3700;
+}
+
+.ok-box {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  border-radius: var(--r-md);
+  padding: var(--s4);
+  font-weight: 600;
+  @include tone(have);
+}
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+
+.step {
+  label {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: var(--s3);
+    padding: var(--s3);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    align-items: start;
+    &:hover { background: var(--c-bg); }
+  }
+  input { @include hidden-input; }
+  &__num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--c-ink);
+    color: #fff;
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  &__text { padding-top: 6px; }
+  input:focus-visible + &__num { box-shadow: var(--focus); }
+
+  &.is-done &__num {
+    background: var(--c-have);
+    font-size: 0;
+    &::after { content: "✓"; font-size: 1.1rem; }
+  }
+  &.is-done &__text { color: var(--c-muted); text-decoration: line-through; }
+}
+
+// ===== Список покупок по отделам магазина.
+
+.shop-group {
+  margin-bottom: var(--s4);
+  &__title { font-size: var(--fs-h3); margin-bottom: var(--s2); }
+}
+
+.shop-list { list-style: none; margin: 0; padding: 0; }
+
+.shop-row {
+  display: grid;
+  grid-template-columns: 1fr auto 32px;
+  grid-template-areas: "name qty del" "src src src";
+  column-gap: var(--s3);
+  padding: var(--s3) 0;
+  border-bottom: 1px dashed var(--c-line);
+  align-items: center;
+
+  &:last-child { border-bottom: 0; }
+  .check { grid-area: name; }
+  &__qty { grid-area: qty; font-weight: 600; }
+  &__src { grid-area: src; padding-left: 38px; font-size: var(--fs-tiny); color: var(--c-muted); }
+  .icon-btn { grid-area: del; }
+  &.is-done &__name, &.is-done &__qty { text-decoration: line-through; color: var(--c-muted); }
+}
+
+// ===== Каталог: вкладки категорий.
+
+.tabs {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  margin-bottom: var(--s5);
+  padding-bottom: 4px;
+
+  &__btn {
+    @include card-surface(pill);
+    padding: 8px 16px;
+    border: 0;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    &[aria-pressed="true"] { background: var(--c-sun); color: var(--c-ink); }
+  }
+}
