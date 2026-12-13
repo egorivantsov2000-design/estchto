@@ -48,6 +48,4 @@ npm run preview        # открыть собранную папку dist на 
 
 Сайт опубликован на GitHub Pages: https://egorivantsov2000-design.github.io/estchto/
 
-Источник публикации — ветка `main`, корневая папка (Settings → Pages → Deploy from a branch). Собранный `css/main.css` хранится в репозитории, поэтому сборка на хостинге не нужна; файл `.nojekyll` отключает обработку Jekyll. После `git push` сайт обновляется за 1–2 минуты.
-
 Для другого статического хостинга выполните `npm run build` и загрузите содержимое папки `dist`.
