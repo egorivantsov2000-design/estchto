@@ -5,11 +5,11 @@
   "private": true,
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
     "build:css": "sass scss/main.scss css/main.css --no-source-map",
     "watch:css": "sass --watch scss/main.scss css/main.css --no-source-map",
     "build": "npm run build:css && node scripts/build.mjs",
-    "preview": "node scripts/serve.mjs dist",
-    "test": "node --test \"tests/*.test.cjs\""
+    "preview": "node scripts/serve.mjs dist"
   },
   "devDependencies": {
     "sass": "1.89.2"
